@@ -1,0 +1,712 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Terrane website — Homepage v2</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&amp;display=swap">
+<style>
+@font-face{font-family:'Alte Haas Grotesk';font-weight:400;font-style:normal;src:url(/_blob/208c5eae66c39bafc860733d6472607a) format('truetype')}
+@font-face{font-family:'Alte Haas Grotesk';font-weight:700;font-style:normal;src:url(/_blob/c7c22529ab978e8c9e10141984f192a9) format('truetype')}
+body{margin:0}
+html{scroll-behavior:smooth}
+.tl::before{content:"";position:absolute;left:8px;right:0;top:7px;border-top:1.5px dashed #2E3A6E}
+.tl::after{content:"";position:absolute;right:0;top:2px;width:0;height:0;border-left:9px solid #2E3A6E;border-top:6px solid transparent;border-bottom:6px solid transparent}
+@media (max-width: 1100px){.tl{grid-template-columns:repeat(2,minmax(0,1fr))!important;row-gap:48px!important}.tl::before,.tl::after{display:none}.tl>li{border-top:1.5px dashed #2E3A6E}.tl>li>span[aria-hidden]{top:-9px!important}}
+@media (max-width: 640px){.tl{grid-template-columns:1fr!important}}
+@media (max-width: 640px){
+.m-hero{height:720px!important}
+.m-hnav .m-hide{display:none!important}
+.m-hnav>a:last-child{flex:1 1 auto!important;font-size:11px;letter-spacing:.12em}
+.m-hsheet{display:none!important}
+.m-hnav>a:first-child{flex:1 1 100%!important;border-right:0!important;border-bottom:1px solid rgba(236,231,222,0.55)}
+.m-hhead{bottom:150px!important;padding:0 18px!important}
+.m-hhead p{font-size:10px!important;letter-spacing:.18em!important;line-height:1.6}
+.m-hhead h1{font-size:50px!important;line-height:1.02!important}
+.m-htb{display:grid!important;grid-template-columns:1fr 1fr;font-size:10px!important}
+.m-htb>span{padding:12px 16px!important;border-right:0!important}
+.m-htb>span:nth-child(odd){border-right:1px solid rgba(236,231,222,0.55)!important}
+.m-htb>span:nth-child(-n+2){border-bottom:1px solid rgba(236,231,222,0.55)}
+#stickbar{flex-wrap:nowrap!important;justify-content:space-between}
+#stickbar [data-sbl]{display:none!important}
+#stickbar>a:first-child{padding:8px 14px!important;font-size:22px!important}
+#stickbar>a:last-child{flex:1 1 0!important;min-width:0;justify-content:center;font-size:10px;letter-spacing:.1em;padding:12px 10px!important;white-space:nowrap}
+[data-drift]{font-size:84px!important;color:rgba(236,231,222,0.35)!important}
+.m-form{grid-template-columns:1fr!important}
+.m-form>label{border-right:0!important;grid-column:auto!important}
+.m-form>button{grid-column:auto!important}
+.m-encard{padding:28px!important;min-height:0!important}
+.m-homesin{padding:56px 64px!important}
+.m-cols>*{border-right:0!important;border-bottom:1px solid #141212}
+.m-cols>*:last-child{border-bottom:0}
+.m-wrap{padding:12px 12px 28px!important;gap:16px!important}
+.m-wrap>div{gap:16px!important}
+section[id]{scroll-margin-top:72px}
+}
+section[id],header[id],#people{scroll-margin-top:84px}
+#stickbar a.on{color:#C8693A!important;background-size:100% 1px}
+summary::-webkit-details-marker{display:none}
+.tree-ico{display:inline-block;width:1.9em;height:1.6em;margin-right:.6em;vertical-align:-.45em;background:currentColor;-webkit-mask:url(/_blob/d6435b105173a815e94019b64d8f887b) center bottom/contain no-repeat;mask:url(/_blob/d6435b105173a815e94019b64d8f887b) center bottom/contain no-repeat}
+.faq-tree{display:block;width:40px;height:36px;flex:0 0 40px;background:#3D1A21;-webkit-mask:url(/_blob/d6435b105173a815e94019b64d8f887b) center bottom/contain no-repeat;mask:url(/_blob/d6435b105173a815e94019b64d8f887b) center bottom/contain no-repeat;transform-origin:50% 100%;transform:scale(.7);opacity:.8;transition:transform .5s cubic-bezier(.22,1,.36,1),opacity .4s,background-color .3s}
+details[open] .faq-tree{transform:scale(1);opacity:1;background:#C8693A}
+details summary:hover .faq-tree{opacity:.9}
+.foot-tree{display:block;width:46px;height:40px;background:#3D1A21;-webkit-mask:url(/_blob/d6435b105173a815e94019b64d8f887b) center bottom/contain no-repeat;mask:url(/_blob/d6435b105173a815e94019b64d8f887b) center bottom/contain no-repeat;margin-left:4px}
+.tcur-tree{display:inline-block;width:16px;height:14px;background:currentColor;-webkit-mask:url(/_blob/d6435b105173a815e94019b64d8f887b) center bottom/contain no-repeat;mask:url(/_blob/d6435b105173a815e94019b64d8f887b) center bottom/contain no-repeat;clip-path:inset(100% 0 0 0);transition:clip-path .6s cubic-bezier(.22,1,.36,1) .05s}
+#tcur.big .tcur-tree{clip-path:inset(0 0 0 0)}
+details summary:hover span span{color:#C8693A}
+@keyframes pjin{from{opacity:0;transform:translateY(16px)}to{opacity:1;transform:none}}
+.js-anim [data-rv]{opacity:0;transform:translateY(24px);transition:opacity .7s cubic-bezier(.22,1,.36,1),transform .7s cubic-bezier(.22,1,.36,1)}
+.js-anim [data-rv].in{opacity:1;transform:none}
+.js-anim [data-rv="1"]{transition-delay:.1s}.js-anim [data-rv="2"]{transition-delay:.2s}.js-anim [data-rv="3"]{transition-delay:.3s}
+.js-anim [data-wipe] img{clip-path:inset(0 100% 0 0);transition:clip-path 1.1s cubic-bezier(.22,1,.36,1) .15s,transform .6s ease}
+.js-anim [data-wipe].in img{clip-path:inset(0 0 0 0)}
+.js-anim .hl-line{display:inline-block;opacity:0;transform:translateY(28px);animation:hlup .9s cubic-bezier(.22,1,.36,1) forwards}
+.js-anim .hl-line.l2{animation-delay:.18s}
+@keyframes hlup{to{opacity:1;transform:none}}
+[data-ul]{text-decoration:none;background-image:linear-gradient(currentColor,currentColor);background-repeat:no-repeat;background-position:0 100%;background-size:0 1px;transition:background-size .5s cubic-bezier(.22,1,.36,1)}
+[data-ul]:hover,[data-cursor]:hover [data-ul]{background-size:100% 1px}
+[data-arr]{display:inline-block;transition:transform .4s cubic-bezier(.22,1,.36,1)}
+a:hover [data-arr],button:hover [data-arr],[data-cursor]:hover [data-arr]{transform:rotate(-45deg)}
+.hx-row .hx-d{display:grid;grid-template-rows:0fr;opacity:0;transition:grid-template-rows .45s cubic-bezier(.22,1,.36,1),opacity .35s}
+.hx-row .hx-d>span{overflow:hidden}
+.hx-row:hover .hx-d,.hx-row:focus-within .hx-d{grid-template-rows:1fr;opacity:1}
+.hx-row a{transition:padding-left .4s cubic-bezier(.22,1,.36,1)}
+.hx-row:hover a{padding-left:14px}
+.js-anim #stickbar{opacity:0;transform:translateY(-12px);pointer-events:none;transition:opacity .35s,transform .35s}
+.js-anim #stickbar.show{opacity:1;transform:none;pointer-events:auto}
+button[data-press]{transition:transform .12s ease}
+button[data-press]:active{transform:scale(.97)}
+.shake{animation:shk .4s}
+@keyframes shk{20%,60%{transform:translateX(-7px)}40%,80%{transform:translateX(7px)}}
+.bad input{border-bottom-color:#C8693A!important}
+#toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,120px);background:#3D1A21;color:#ECE7DE;border-radius:12px;padding:16px 22px;font-size:15px;z-index:998;transition:transform .5s cubic-bezier(.22,1,.36,1);box-shadow:0 18px 40px rgba(20,18,18,.25)}
+#toast.show{transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.001ms!important;transition-duration:.001ms!important}.js-anim [data-rv],.js-anim .hl-line{opacity:1!important;transform:none!important}.js-anim [data-wipe] img{clip-path:none!important}html{scroll-behavior:auto}}
+.tw.typing::after{content:"";display:inline-block;width:0;height:1em;margin-left:2px;border-left:1.5px solid currentColor;vertical-align:-0.15em;animation:twblink .8s steps(1) infinite}
+@keyframes twblink{50%{opacity:0}}
+#tcur{position:fixed;left:0;top:0;z-index:999;pointer-events:none;opacity:0;transition:opacity .2s}
+#tcur.on{opacity:1}
+.tcur-ring{position:absolute;left:0;top:0;width:14px;height:14px;transform:translate(-50%,-50%);border:1.25px solid #141212;border-radius:50%;display:flex;align-items:center;justify-content:center;transition:width .25s ease,height .25s ease,background-color .25s ease,border-color .25s ease;mix-blend-mode:normal}
+.tcur-mark{width:64%;opacity:0;transition:opacity .2s}
+.tcur-label{position:absolute;left:0;top:34px;transform:translateX(-50%);font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:#141212;opacity:0;transition:opacity .2s;white-space:nowrap}
+#tcur.big .tcur-ring{width:52px;height:52px;background-color:rgba(61,26,33,.92);border-color:#ECE7DE}
+#tcur.big .tcur-mark,#tcur.big .tcur-label{opacity:1}
+#tcur.dark .tcur-ring{border-color:#ECE7DE}
+.tcur-label{background:#ECE7DE;padding:4px 9px 3px;border-radius:999px;display:flex;align-items:flex-end;gap:5px;box-shadow:0 2px 6px rgba(20,18,18,.2)}
+[data-cursor]{transition:transform .35s ease,box-shadow .35s ease}
+[data-cursor] img{transition:transform .6s ease}
+@media (hover:hover) and (pointer:fine){
+#home-root{cursor:none}
+#home-root a,#home-root button{cursor:none}
+#home-root input,#home-root textarea{cursor:text}
+[data-cursor]:hover{transform:translateY(-6px);box-shadow:0 18px 30px rgba(20,18,18,.18)}
+[data-cursor]:hover img{transform:scale(1.05)}
+}
+@media (hover:none){#tcur{display:none}}
+.gridpaper{background-color:#ECE7DE;background-image:linear-gradient(rgba(110,127,196,0.10) 1px, transparent 1px),linear-gradient(90deg, rgba(110,127,196,0.10) 1px, transparent 1px),url(/_blob/f211eb0605d30f47167a6b1f4939bda9);background-size:24px 24px,24px 24px,512px 512px}
+.paper{background-color:#ECE7DE;background-image:url(/_blob/f211eb0605d30f47167a6b1f4939bda9);background-size:512px 512px}
+.lime{background-color:#3F4A2E;background-image:url(/_blob/8723285af7313a8f3614b2072a51a0fb);background-size:cover;background-position:center}
+a{color:#3D1A21}a:hover{color:#141212}
+</style>
+</helmet>
+<svg aria-hidden="true" width="0" height="0" style="position: absolute"><filter id="sketchLines" color-interpolation-filters="sRGB"><feColorMatrix type="saturate" values="0"></feColorMatrix><feConvolveMatrix order="3" kernelMatrix="-1 -1 -1 -1 8 -1 -1 -1 -1" preserveAlpha="true"></feConvolveMatrix><feComponentTransfer><feFuncR type="linear" slope="-5" intercept="1"></feFuncR><feFuncG type="linear" slope="-5" intercept="1"></feFuncG><feFuncB type="linear" slope="-5" intercept="1"></feFuncB></feComponentTransfer><feColorMatrix type="matrix" values="0.45 0 0 0 0.52  0 0.47 0 0 0.50  0 0 0.5 0 0.46  0 0 0 1 0"></feColorMatrix></filter></svg>
+<div id="home-root" ref="{{rootRef}}" onMouseMove="{{onMove}}" onMouseLeave="{{onLeave}}" class="gridpaper" style="width: 100%; color: #141212; font-family: 'Alte Haas Grotesk', 'Helvetica Neue', Arial, sans-serif">
+<div class="m-wrap" style="max-width: 1440px; margin: 0 auto; box-sizing: border-box; padding: 24px 32px 40px; display: flex; flex-wrap: wrap; align-items: stretch; gap: 24px">
+<div style="flex: 1 1 100%; min-width: 0; display: flex; flex-direction: column; gap: 24px">
+
+  <header id="hero" class="m-hero" style="position: relative; height: 860px; border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; color: #ECE7DE">
+    <img src="/_blob/7b93e218be5f8b9d1785ef4aabc5db93" alt="A glass and timber house cantilevered over a forested cliff at golden hour" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 62%">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,18,18,0.5) 0%, rgba(20,18,18,0) 26%, rgba(20,18,18,0) 52%, rgba(20,18,18,0.65) 100%)"></div>
+    <nav aria-label="Main" class="m-hnav" style="position: relative; display: flex; flex-wrap: wrap; align-items: stretch; border-bottom: 1px solid rgba(236,231,222,0.55); font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase">
+      <a href="#top" style="padding: 16px 24px; border-right: 1px solid rgba(236,231,222,0.55); display: flex; align-items: center; gap: 10px; color: #ECE7DE; text-decoration: none; text-transform: none; letter-spacing: 0"><span style="width: 34px; height: 34px; display: block"><dc-import name="Print" ink="#ECE7DE" view="both" detail="simple" uid="h-nav" hint-size="34px,34px"></dc-import></span><span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px">Terrane</span></a>
+      <a href="#approach" style="flex: 1 1 110px; padding: 16px 22px; border-right: 1px solid rgba(236,231,222,0.55); color: #ECE7DE; text-decoration: none; display: flex; align-items: center" class="m-hide">A · Approach</a>
+      <a href="#homes" style="flex: 1 1 110px; padding: 16px 22px; border-right: 1px solid rgba(236,231,222,0.55); color: #ECE7DE; text-decoration: none; display: flex; align-items: center" class="m-hide">C · Homes</a>
+      <a href="#studio" style="flex: 1 1 110px; padding: 16px 22px; border-right: 1px solid rgba(236,231,222,0.55); color: #ECE7DE; text-decoration: none; display: flex; align-items: center" class="m-hide">E · Studio</a>
+      <a href="#enquire" class="paper" style="flex: 1 1 160px; padding: 16px 22px; color: #3D1A21; text-decoration: none; display: flex; align-items: center; justify-content: space-between">G · Build your dream home <span aria-hidden="true" data-arr="">→</span></a>
+    </nav>
+    <span class="m-hsheet" style="position: absolute; left: 24px; top: 92px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase" data-type="0" aria-label="Sheet 00 · Elevation from the valley"><span class="tw">Sheet 00 · Elevation from the valley</span></span>
+    <div class="m-hhead" style="position: absolute; left: 0; right: 0; bottom: 120px; text-align: center; padding: 0 24px">
+      <p style="margin: 0 0 18px; font-size: 13px; letter-spacing: 0.24em; text-transform: uppercase">Low-carbon architecture · Elora, Ontario</p>
+      <h1 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(52px, 7.4vw, 112px); line-height: 1"><span class="hl-line">Homes that leave</span><br><span class="hl-line l2" style="font-style: italic">a lighter print.</span></h1>
+    </div>
+    <div class="m-htb" style="position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-wrap: wrap; border-top: 1px solid rgba(236,231,222,0.55); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; background: rgba(20,18,18,0.25)">
+      <span style="flex: 1 1 180px; padding: 14px 24px; border-right: 1px solid rgba(236,231,222,0.55)">Project · Ledge</span>
+      <span style="flex: 1 1 180px; padding: 14px 24px; border-right: 1px solid rgba(236,231,222,0.55)">Bruce Peninsula, ON</span>
+      <span style="flex: 1 1 180px; padding: 14px 24px; border-right: 1px solid rgba(236,231,222,0.55)">Trees removed · None</span>
+      <span style="flex: 1 1 180px; padding: 14px 24px">Scroll ↓</span>
+    </div>
+  </header>
+
+  <div id="stickbar" class="paper" style="position: sticky; top: 12px; z-index: 60; border: 1.5px solid #141212; border-radius: 12px; display: flex; flex-wrap: wrap; align-items: stretch; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; margin: -12px 0 -12px; box-shadow: 0 10px 24px rgba(20,18,18,0.12)">
+    <a href="#hero" style="padding: 10px 18px; border-right: 1px solid #141212; display: flex; align-items: center; color: #141212; text-decoration: none; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; letter-spacing: 0; text-transform: none">Terrane</a>
+    <a href="#approach" data-ul="" data-sbl="" class="{{nav_approach}}" style="flex: 1 1 80px; margin: 0 14px; align-self: center; color: #141212; white-space: nowrap">A · Approach</a>
+    <a href="#services" data-ul="" data-sbl="" class="{{nav_services}}" style="flex: 1 1 80px; margin: 0 14px; align-self: center; color: #141212; white-space: nowrap">B · Services</a>
+    <a href="#homes" data-ul="" data-sbl="" class="{{nav_homes}}" style="flex: 1 1 80px; margin: 0 14px; align-self: center; color: #141212; white-space: nowrap">C · Homes</a>
+    <a href="#method" data-ul="" data-sbl="" class="{{nav_method}}" style="flex: 1 1 80px; margin: 0 14px; align-self: center; color: #141212; white-space: nowrap">D · Process</a>
+    <a href="#studio" data-ul="" data-sbl="" class="{{nav_studio}}" style="flex: 1 1 80px; margin: 0 14px; align-self: center; color: #141212; white-space: nowrap">E · Studio</a>
+    <a href="#faq" data-ul="" data-sbl="" class="{{nav_faq}}" style="flex: 1 1 80px; margin: 0 14px; align-self: center; color: #141212; white-space: nowrap">F · FAQ</a>
+    <a href="#enquire" style="flex: 0 0 auto; padding: 14px 20px; background: #3D1A21; color: #ECE7DE; text-decoration: none; display: flex; align-items: center; gap: 10px; border-radius: 0 10px 10px 0">Build your dream home <span aria-hidden="true" data-arr="">→</span></a>
+  </div>
+
+  <section id="grow" aria-label="The print" class="paper" style="border: 1.5px solid #141212; border-radius: 14px; position: relative; padding: 90px 24px; display: flex; justify-content: center">
+    <span style="position: absolute; left: 22px; top: 18px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E" data-type="1" aria-label="Detail 01 · The print"><span class="tw">Detail 01 · The print</span></span>
+    <span style="position: absolute; right: 22px; top: 18px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E">Scale 1:1</span>
+    <div aria-hidden="true" style="position: absolute; left: 50%; top: 40px; bottom: 40px; border-left: 1px dashed rgba(46,58,110,0.45)"></div>
+    <div aria-hidden="true" style="position: absolute; top: 50%; left: 40px; right: 40px; border-top: 1px dashed rgba(46,58,110,0.45)"></div>
+    <div class="paper" style="position: relative; width: 460px; aspect-ratio: 1 / 1; max-width: 100%; border-radius: 50%">
+      <svg viewBox="0 0 460 460" role="img" aria-label="Circular text: build with the land, never against it. Leave a lighter print." style="position: absolute; inset: 0; width: 100%; height: 100%">
+        <defs><path id="homeRing" d="M230,230 m-196,0 a196,196 0 1,1 392,0 a196,196 0 1,1 -392,0"></path></defs>
+        <circle cx="230" cy="230" r="226" fill="none" stroke="#141212" stroke-width="1"></circle>
+        <circle cx="230" cy="230" r="166" fill="none" stroke="#141212" stroke-width="0.8"></circle>
+        <text font-family="Instrument Serif, serif" font-size="26" fill="#3D1A21"><textPath href="#homeRing" textLength="1217.5" lengthAdjust="spacing">BUILD WITH THE LAND, NEVER AGAINST IT · LEAVE A LIGHTER PRINT ·</textPath></text>
+      </svg>
+      <div style="position: absolute; left: 26.087%; top: 26.087%; width: 47.826%; height: 47.826%"><dc-import name="Print" ink="#3D1A21" view="both" progress="{{press}}" uid="h-ring" hint-size="220px,220px"></dc-import></div>
+    </div>
+    <span style="position: absolute; left: 50%; bottom: 22px; transform: translateX(-50%); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #2E3A6E; white-space: nowrap">Where our hands meet the land</span>
+  </section>
+
+  <section id="approach" class="lime" style="position: relative; border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; color: #ECE7DE">
+    <div aria-hidden="true" style="position: absolute; inset: 0; background: linear-gradient(180deg, rgba(20,24,14,0.18), rgba(20,24,14,0.32))"></div>
+    <div data-rv="0" style="position: relative; padding: 64px 40px 0; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 26px">
+      <span style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(236,231,222,0.8)" data-type="2" aria-label="Sheet A · Our approach"><span class="tree-ico" aria-hidden="true"></span><span class="tw">Sheet A · Our approach</span></span>
+      <div style="width: 120px; height: 120px"><dc-import name="Print" ink="#ECE7DE" view="both" uid="h-app" hint-size="120px,120px"></dc-import></div>
+      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4.2vw, 64px); line-height: 1; text-transform: uppercase; letter-spacing: 0.01em">An approach as rooted<br>as the land itself</h2>
+      <p style="margin: 0; max-width: 760px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.3">We start with the land, not the house. We walk the site, count the trees and read the light, then design a home that belongs there.</p>
+    </div>
+    <div style="position: relative; margin-top: 56px; border-top: 1px solid rgba(236,231,222,0.4); display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr))">
+      <article data-rv="0" style="padding: 32px 40px 48px; border-right: 1px solid rgba(236,231,222,0.4); display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: #C8693A">i.</span>
+        <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; text-transform: uppercase; letter-spacing: 0.04em">One client at a time</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.65; color: rgba(236,231,222,0.88)">A single home on our desks at once, so yours has our full attention from the first site walk to the final key.</p>
+      </article>
+      <article data-rv="1" style="padding: 32px 40px 48px; border-right: 1px solid rgba(236,231,222,0.4); display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: #C8693A">ii.</span>
+        <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; text-transform: uppercase; letter-spacing: 0.04em">Low-carbon by default</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.65; color: rgba(236,231,222,0.88)">Timber, stone, clay and lime before concrete and steel, each chosen for what it costs the land as well as the budget.</p>
+      </article>
+      <article data-rv="2" style="padding: 32px 40px 48px; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: #C8693A">iii.</span>
+        <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 26px; text-transform: uppercase; letter-spacing: 0.04em">Every decision explained</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.65; color: rgba(236,231,222,0.88)">Plain language, open drawings and a shared project journal. You always know what we're doing and why.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="services" class="paper" style="border: 1.5px solid #141212; border-radius: 14px; overflow: hidden">
+    <div data-rv="0" style="padding: 40px; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1.5px solid #141212">
+      <div style="display: flex; flex-direction: column; gap: 14px">
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #3D1A21" data-type="10" aria-label="Sheet B · What we do"><span class="tree-ico" aria-hidden="true"></span><span class="tw">Sheet B · What we do</span></span>
+        <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 4.4vw, 68px); line-height: 1">Four ways <span style="font-style: italic">we work with you</span></h2>
+      </div>
+      <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6">Every project follows the same principles: one client at a time, low-carbon by default, every decision explained.</p>
+    </div>
+    <div class="m-cols" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr))">
+      <article data-rv="0" style="padding: 28px 28px 34px; border-right: 1px solid #141212; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E">B-01</span>
+        <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 32px; line-height: 1.05">New homes</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6">Low-carbon houses designed from the ground up, sited around the trees, light and water already on your land.</p>
+      </article>
+      <article data-rv="1" style="padding: 28px 28px 34px; border-right: 1px solid #141212; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E">B-02</span>
+        <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 32px; line-height: 1.05">Additions &amp; renovations</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6">Giving an existing house a lighter footprint and a closer connection to its site, without starting over.</p>
+      </article>
+      <article data-rv="2" style="padding: 28px 28px 34px; border-right: 1px solid #141212; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E">B-03</span>
+        <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 32px; line-height: 1.05">Site &amp; feasibility studies</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6">Before you buy or build: what the land allows, what it asks for, and what it will realistically cost.</p>
+      </article>
+      <article data-rv="3" style="padding: 28px 28px 34px; border-right: 0; display: flex; flex-direction: column; gap: 12px">
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E">B-04</span>
+        <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: 32px; line-height: 1.05">Interiors &amp; materials</h3>
+        <p style="margin: 0; font-size: 16px; line-height: 1.6">Natural, healthy materials chosen with you, room by room, and listed with their carbon cost.</p>
+      </article>
+    </div>
+  </section>
+
+
+  <section id="homes" aria-label="Selected homes" style="display: flex; flex-direction: column; gap: 20px">
+    <div data-rv="0" style="position: relative; background: #3D1A21; color: #ECE7DE; border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; min-height: 520px; display: flex; align-items: center; justify-content: center">
+      <span aria-hidden="true" style="position: absolute; left: -6px; top: 50%; transform: translateY(-50%) rotate(-90deg); transform-origin: center; font-family: 'Instrument Serif', serif; font-size: 170px; line-height: 1; letter-spacing: 0.04em; color: rgba(236,231,222,0.9); width: 0; display: flex; justify-content: center; white-space: nowrap" data-drift=""><span id="vwL" style="display: inline-block; will-change: transform">HOMES · HOMES · HOMES</span></span>
+      <span aria-hidden="true" style="position: absolute; right: -6px; top: 50%; transform: translateY(-50%) rotate(90deg); transform-origin: center; font-family: 'Instrument Serif', serif; font-size: 170px; line-height: 1; letter-spacing: 0.04em; color: rgba(236,231,222,0.9); width: 0; display: flex; justify-content: center; white-space: nowrap" data-drift=""><span id="vwR" style="display: inline-block; will-change: transform">HOMES · HOMES · HOMES</span></span>
+      <div class="m-homesin" style="position: relative; display: flex; flex-direction: column; align-items: center; text-align: center; gap: 22px; padding: 64px 200px">
+        <span style="font-size: 12px; letter-spacing: 0.2em; text-transform: uppercase; color: #C8693A" data-type="3" aria-label="Sheet C · Homes · C-01 — C-04"><span class="tree-ico" aria-hidden="true"></span><span class="tw">Sheet C · Homes · C-01 — C-04</span></span>
+        <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(40px, 4vw, 60px); line-height: 1">Selected <span style="font-style: italic">homes</span></h2>
+        <ol style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 6px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(26px, 2.4vw, 34px); line-height: 1.25">
+          <li class="hx-row"><a href="#homes" onClick="{{openLedgeTop}}" style="color: #ECE7DE; text-decoration: none; display: inline-block">01. Ledge</a><span class="hx-d" style="font-family: 'Alte Haas Grotesk', sans-serif; font-style: normal; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #C8693A"><span>Bruce Peninsula · charred cedar, recycled steel</span></span></li>
+          <li class="hx-row"><a href="#homes" onClick="{{openCanyonTop}}" style="color: #ECE7DE; text-decoration: none; display: inline-block">02. Canyon Room</a><span class="hx-d" style="font-family: 'Alte Haas Grotesk', sans-serif; font-style: normal; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #C8693A"><span>Private residence · rammed earth, reclaimed timber</span></span></li>
+          <li class="hx-row"><a href="#homes" onClick="{{openFernTop}}" style="color: #ECE7DE; text-decoration: none; display: inline-block">03. Fern House</a><span class="hx-d" style="font-family: 'Alte Haas Grotesk', sans-serif; font-style: normal; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #C8693A"><span>Grand River · local limestone, lime plaster</span></span></li>
+          <li class="hx-row"><a href="#homes" onClick="{{openCedarTop}}" style="color: #ECE7DE; text-decoration: none; display: inline-block">04. Cedar Hollow</a><span class="hx-d" style="font-family: 'Alte Haas Grotesk', sans-serif; font-style: normal; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #C8693A"><span>Elora · timber frame, clay plaster</span></span></li>
+        </ol>
+      </div>
+    </div>
+
+    <sc-if value="{{showP0}}" hint-placeholder-val="{{ false }}">
+    <div class="paper" role="region" aria-label="{{pj.title}}" style="border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; animation: pjin .5s cubic-bezier(.22,1,.36,1)">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #141212; padding: 12px 20px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E"><span>{{pj.sheet}}</span><button type="button" onClick="{{closePanel}}" aria-label="Close" style="border: 1px solid #141212; background: transparent; border-radius: 999px; min-width: 44px; min-height: 44px; padding: 0 16px; font: 12px 'Alte Haas Grotesk', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer">Close ×</button></div>
+      <div style="display: flex; flex-wrap: wrap">
+        <sc-if value="{{pj.isHome}}" hint-placeholder-val="{{ true }}">
+        <div style="flex: 1.3 1 480px; position: relative; min-height: 460px; border-right: 1px solid #141212; overflow: hidden">
+          <img src="{{pj.img}}" alt="{{pj.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+          <div style="position: absolute; inset: 0; clip-path: {{cmpClip}}">
+            <img src="{{pj.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: url(#sketchLines)">
+            <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(46,58,110,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(46,58,110,0.16) 1px, transparent 1px); background-size: 24px 24px; mix-blend-mode: multiply"></div>
+          </div>
+          <div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{cmpPct}}; width: 2px; background: #ECE7DE; box-shadow: 0 0 0 1px rgba(20,18,18,0.4)"></div>
+          <span style="position: absolute; left: 14px; top: 12px; background: #ECE7DE; padding: 4px 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px">Drawing</span>
+          <span style="position: absolute; right: 14px; top: 12px; background: #ECE7DE; padding: 4px 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px">Built</span>
+          <label style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: center; gap: 10px; background: rgba(236,231,222,0.92); padding: 8px 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase">Drag to compare<input type="range" min="0" max="100" value="{{cmp}}" onInput="{{onCmp}}" style="flex: 1; accent-color: #3D1A21; min-height: 28px"></label>
+        </div>
+        </sc-if>
+        <sc-if value="{{pj.isNote}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1 1 360px; min-height: 380px; border-right: 1px solid #141212; overflow: hidden"><img src="{{pj.img}}" alt="{{pj.alt}}" style="width: 100%; height: 100%; object-fit: cover"></div>
+        </sc-if>
+        <div style="flex: 1 1 380px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+          <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 4vw, 64px); line-height: 0.95">{{pj.title}}</h3>
+          <p style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; line-height: 1.2; color: #3D1A21">{{pj.line}}</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65">{{pj.story}}</p>
+          <dl style="margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); border-top: 1px solid rgba(20,18,18,0.35); font-size: 14px">
+            <sc-for list="{{pj.facts}}" as="f" hint-placeholder-count="4"><dt style="padding: 10px 0; border-bottom: 1px solid rgba(20,18,18,0.2); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; color: #2E3A6E">{{f.k}}</dt><dd style="margin: 0; padding: 10px 0; border-bottom: 1px solid rgba(20,18,18,0.2)">{{f.v}}</dd></sc-for>
+          </dl>
+          <a href="#enquire" onClick="{{closePanel}}" style="align-self: flex-start; margin-top: 6px; background: #3D1A21; color: #ECE7DE; padding: 14px 20px; border-radius: 999px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Build your dream home <span aria-hidden="true" data-arr="">→</span></a>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <div style="display: flex; flex-wrap: wrap; gap: 20px">
+      <div data-cursor="View" data-rv="0" onClick="{{openLedge}}" style="cursor: pointer; flex: 1 1 440px; background: #222517; color: #ECE7DE; border: 1.5px solid #141212; border-radius: 14px; padding: 36px; box-sizing: border-box; min-height: 600px; display: flex; flex-direction: column; justify-content: space-between; gap: 28px">
+        <div style="display: flex; justify-content: space-between; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; line-height: 1.6"><span>C-01 · Featured</span><span style="text-align: right">Bruce Peninsula<br>Private residence</span></div>
+        <div style="display: flex; flex-direction: column; gap: 16px">
+          <h3 style="margin: 0; font-weight: 400; font-size: clamp(70px, 8vw, 124px); line-height: 0.88; letter-spacing: -0.03em; text-transform: uppercase">Ledge</h3>
+          <p style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 30px; line-height: 1.1">A house that steps back from the cliff.</p>
+          <p style="margin: 0; max-width: 400px; font-size: 15px; line-height: 1.6; color: rgba(236,231,222,0.82)">Cantilevered over granite so no tree on the slope came down. Charred cedar, recycled steel and triple glazing.</p>
+        </div>
+        <a href="#homes" style="align-self: flex-start; color: #ECE7DE; font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid rgba(236,231,222,0.35); padding-bottom: 3px" data-ul="">View the home <span aria-hidden="true" data-arr="">→</span></a>
+      </div>
+      <div data-cursor="View" data-rv="1" data-wipe="" onClick="{{openCanyon}}" style="cursor: pointer; flex: 1.25 1 520px; border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; min-height: 600px; position: relative">
+        <img src="/_blob/924e3e3fc1b85913de1c8eb5a6752f38" alt="A room with a full-height opening onto a canyon and a tree" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+        <div class="paper" style="position: absolute; left: 0; right: 0; bottom: 0; display: grid; grid-template-columns: 80px minmax(0, 1fr); border-top: 1.5px solid #141212; font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase">
+          <span style="padding: 14px; border-right: 1px solid #141212">C-02</span>
+          <a href="#homes" style="padding: 10px 16px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 26px; letter-spacing: 0; text-transform: none; text-decoration: none; color: #141212">Canyon Room</a>
+        </div>
+      </div>
+    </div>
+
+    <sc-if value="{{showP1}}" hint-placeholder-val="{{ false }}">
+    <div class="paper" role="region" aria-label="{{pj.title}}" style="border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; animation: pjin .5s cubic-bezier(.22,1,.36,1)">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #141212; padding: 12px 20px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E"><span>{{pj.sheet}}</span><button type="button" onClick="{{closePanel}}" aria-label="Close" style="border: 1px solid #141212; background: transparent; border-radius: 999px; min-width: 44px; min-height: 44px; padding: 0 16px; font: 12px 'Alte Haas Grotesk', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer">Close ×</button></div>
+      <div style="display: flex; flex-wrap: wrap">
+        <sc-if value="{{pj.isHome}}" hint-placeholder-val="{{ true }}">
+        <div style="flex: 1.3 1 480px; position: relative; min-height: 460px; border-right: 1px solid #141212; overflow: hidden">
+          <img src="{{pj.img}}" alt="{{pj.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+          <div style="position: absolute; inset: 0; clip-path: {{cmpClip}}">
+            <img src="{{pj.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: url(#sketchLines)">
+            <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(46,58,110,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(46,58,110,0.16) 1px, transparent 1px); background-size: 24px 24px; mix-blend-mode: multiply"></div>
+          </div>
+          <div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{cmpPct}}; width: 2px; background: #ECE7DE; box-shadow: 0 0 0 1px rgba(20,18,18,0.4)"></div>
+          <span style="position: absolute; left: 14px; top: 12px; background: #ECE7DE; padding: 4px 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px">Drawing</span>
+          <span style="position: absolute; right: 14px; top: 12px; background: #ECE7DE; padding: 4px 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px">Built</span>
+          <label style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: center; gap: 10px; background: rgba(236,231,222,0.92); padding: 8px 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase">Drag to compare<input type="range" min="0" max="100" value="{{cmp}}" onInput="{{onCmp}}" style="flex: 1; accent-color: #3D1A21; min-height: 28px"></label>
+        </div>
+        </sc-if>
+        <sc-if value="{{pj.isNote}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1 1 360px; min-height: 380px; border-right: 1px solid #141212; overflow: hidden"><img src="{{pj.img}}" alt="{{pj.alt}}" style="width: 100%; height: 100%; object-fit: cover"></div>
+        </sc-if>
+        <div style="flex: 1 1 380px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+          <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 4vw, 64px); line-height: 0.95">{{pj.title}}</h3>
+          <p style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; line-height: 1.2; color: #3D1A21">{{pj.line}}</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65">{{pj.story}}</p>
+          <dl style="margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); border-top: 1px solid rgba(20,18,18,0.35); font-size: 14px">
+            <sc-for list="{{pj.facts}}" as="f" hint-placeholder-count="4"><dt style="padding: 10px 0; border-bottom: 1px solid rgba(20,18,18,0.2); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; color: #2E3A6E">{{f.k}}</dt><dd style="margin: 0; padding: 10px 0; border-bottom: 1px solid rgba(20,18,18,0.2)">{{f.v}}</dd></sc-for>
+          </dl>
+          <a href="#enquire" onClick="{{closePanel}}" style="align-self: flex-start; margin-top: 6px; background: #3D1A21; color: #ECE7DE; padding: 14px 20px; border-radius: 999px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Build your dream home <span aria-hidden="true" data-arr="">→</span></a>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 20px">
+      <a href="#homes" onClick="{{openFern}}" data-cursor="View" data-rv="0" data-wipe="" class="paper" style="text-decoration: none; color: #141212; border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+        <span style="height: 340px; display: block; overflow: hidden; border-bottom: 1.5px solid #141212"><img src="/_blob/57f65f97bc21df72b7fe549e2a098d41" alt="A stone bathroom open to a fern garden" style="width: 100%; height: 100%; object-fit: cover"></span>
+        <span style="display: grid; grid-template-columns: 70px minmax(0, 1fr); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase"><span style="padding: 14px 12px; border-right: 1px solid #141212">C-03</span><span style="padding: 10px 14px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 26px; letter-spacing: 0; text-transform: none">Fern House</span></span>
+      </a>
+      <a href="#homes" onClick="{{openCedar}}" data-cursor="View" data-rv="1" data-wipe="" class="paper" style="text-decoration: none; color: #141212; border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; display: flex; flex-direction: column">
+        <span style="height: 340px; display: block; overflow: hidden; border-bottom: 1.5px solid #141212"><img src="/_blob/0d61f9baf93654ab0ff533fa22890582" alt="A warm timber living room looking onto a forest" style="width: 100%; height: 100%; object-fit: cover"></span>
+        <span style="display: grid; grid-template-columns: 70px minmax(0, 1fr); font-size: 12px; letter-spacing: 0.12em; text-transform: uppercase"><span style="padding: 14px 12px; border-right: 1px solid #141212">C-04</span><span style="padding: 10px 14px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 26px; letter-spacing: 0; text-transform: none">Cedar Hollow</span></span>
+      </a>
+      <div data-cursor="Read" data-rv="2" onClick="{{openNote}}" style="cursor: pointer; border: 1.5px solid #141212; border-radius: 14px; background: #A8B3E3; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 400px">
+        <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">Field notes · Journal</span>
+        <a href="#homes" style="text-decoration: none; color: #141212; font-family: 'Instrument Serif', serif; font-style: italic; font-size: clamp(32px, 3vw, 44px); line-height: 1.06">Why we count every tree before we draw a line</a>
+        <span style="font-size: 13px; letter-spacing: 0.12em; text-transform: uppercase"><span data-ul="">Read the note</span> <span aria-hidden="true" data-arr="">→</span></span>
+      </div>
+    </div>
+    <sc-if value="{{showP2}}" hint-placeholder-val="{{ false }}">
+    <div class="paper" role="region" aria-label="{{pj.title}}" style="border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; animation: pjin .5s cubic-bezier(.22,1,.36,1)">
+      <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #141212; padding: 12px 20px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E"><span>{{pj.sheet}}</span><button type="button" onClick="{{closePanel}}" aria-label="Close" style="border: 1px solid #141212; background: transparent; border-radius: 999px; min-width: 44px; min-height: 44px; padding: 0 16px; font: 12px 'Alte Haas Grotesk', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer">Close ×</button></div>
+      <div style="display: flex; flex-wrap: wrap">
+        <sc-if value="{{pj.isHome}}" hint-placeholder-val="{{ true }}">
+        <div style="flex: 1.3 1 480px; position: relative; min-height: 460px; border-right: 1px solid #141212; overflow: hidden">
+          <img src="{{pj.img}}" alt="{{pj.alt}}" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover">
+          <div style="position: absolute; inset: 0; clip-path: {{cmpClip}}">
+            <img src="{{pj.img}}" alt="" style="position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; filter: url(#sketchLines)">
+            <div style="position: absolute; inset: 0; background-image: linear-gradient(rgba(46,58,110,0.16) 1px, transparent 1px), linear-gradient(90deg, rgba(46,58,110,0.16) 1px, transparent 1px); background-size: 24px 24px; mix-blend-mode: multiply"></div>
+          </div>
+          <div aria-hidden="true" style="position: absolute; top: 0; bottom: 0; left: {{cmpPct}}; width: 2px; background: #ECE7DE; box-shadow: 0 0 0 1px rgba(20,18,18,0.4)"></div>
+          <span style="position: absolute; left: 14px; top: 12px; background: #ECE7DE; padding: 4px 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px">Drawing</span>
+          <span style="position: absolute; right: 14px; top: 12px; background: #ECE7DE; padding: 4px 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px">Built</span>
+          <label style="position: absolute; left: 16px; right: 16px; bottom: 14px; display: flex; align-items: center; gap: 10px; background: rgba(236,231,222,0.92); padding: 8px 12px; border-radius: 999px; font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase">Drag to compare<input type="range" min="0" max="100" value="{{cmp}}" onInput="{{onCmp}}" style="flex: 1; accent-color: #3D1A21; min-height: 28px"></label>
+        </div>
+        </sc-if>
+        <sc-if value="{{pj.isNote}}" hint-placeholder-val="{{ false }}">
+        <div style="flex: 1 1 360px; min-height: 380px; border-right: 1px solid #141212; overflow: hidden"><img src="{{pj.img}}" alt="{{pj.alt}}" style="width: 100%; height: 100%; object-fit: cover"></div>
+        </sc-if>
+        <div style="flex: 1 1 380px; padding: 32px; box-sizing: border-box; display: flex; flex-direction: column; gap: 18px">
+          <h3 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 4vw, 64px); line-height: 0.95">{{pj.title}}</h3>
+          <p style="margin: 0; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; line-height: 1.2; color: #3D1A21">{{pj.line}}</p>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65">{{pj.story}}</p>
+          <dl style="margin: 0; display: grid; grid-template-columns: 120px minmax(0, 1fr); border-top: 1px solid rgba(20,18,18,0.35); font-size: 14px">
+            <sc-for list="{{pj.facts}}" as="f" hint-placeholder-count="4"><dt style="padding: 10px 0; border-bottom: 1px solid rgba(20,18,18,0.2); font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; color: #2E3A6E">{{f.k}}</dt><dd style="margin: 0; padding: 10px 0; border-bottom: 1px solid rgba(20,18,18,0.2)">{{f.v}}</dd></sc-for>
+          </dl>
+          <a href="#enquire" onClick="{{closePanel}}" style="align-self: flex-start; margin-top: 6px; background: #3D1A21; color: #ECE7DE; padding: 14px 20px; border-radius: 999px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none">Build your dream home <span aria-hidden="true" data-arr="">→</span></a>
+        </div>
+      </div>
+    </div>
+    </sc-if>
+  </section>
+
+  <section id="method" class="paper" style="border: 1.5px solid #141212; border-radius: 14px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; gap: 40px">
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: flex-end; gap: 16px; border-bottom: 1px solid rgba(20,18,18,0.35); padding-bottom: 24px">
+      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 4.4vw, 68px); line-height: 1">Sheet D · <span style="font-style: italic">how a home takes root</span></h2>
+      <p style="margin: 0; max-width: 420px; font-size: 16px; line-height: 1.6">From the first site walk to the final key, in four stages.</p>
+    </div>
+    <div id="growth" style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+      <ol class="tl" style="position: relative; flex: 1 1 100%; margin: 0; padding: 0; list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 32px">
+        <li data-rv="0" style="position: relative; padding: 40px 0 0; display: flex; flex-direction: column; gap: 12px">
+          <span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #ECE7DE; border: 1.5px solid #2E3A6E"></span>
+          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E" data-type="4" aria-label="D-01 · Site"><span class="tw">D-01 · Site</span></span>
+          <strong style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(30px, 2.6vw, 40px); line-height: 1">Walk the land</strong>
+          <span style="font-size: 16px; line-height: 1.6">A full day on site through changing light. We map every tree, the path of water, the wind and the views before a single line is drawn.</span>
+          <span style="margin-top: auto; padding-top: 12px; border-top: 1px dashed rgba(46,58,110,0.45); font-size: 14px; line-height: 1.5; color: #2E3A6E">You receive a site map and a written brief.</span>
+        </li>
+        <li data-rv="1" style="position: relative; padding: 40px 0 0; display: flex; flex-direction: column; gap: 12px">
+          <span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #ECE7DE; border: 1.5px solid #2E3A6E"></span>
+          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E" data-type="5" aria-label="D-02 · Design"><span class="tw">D-02 · Design</span></span>
+          <strong style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(30px, 2.6vw, 40px); line-height: 1">Sketch together</strong>
+          <span style="font-size: 16px; line-height: 1.6">Hand drawings and small models you can hold, refined with you at the table until the house feels like it was always there.</span>
+          <span style="margin-top: auto; padding-top: 12px; border-top: 1px dashed rgba(46,58,110,0.45); font-size: 14px; line-height: 1.5; color: #2E3A6E">You receive drawings, a study model and a first cost plan.</span>
+        </li>
+        <li data-rv="2" style="position: relative; padding: 40px 0 0; display: flex; flex-direction: column; gap: 12px">
+          <span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #ECE7DE; border: 1.5px solid #2E3A6E"></span>
+          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E" data-type="6" aria-label="D-03 · Materials"><span class="tw">D-03 · Materials</span></span>
+          <strong style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(30px, 2.6vw, 40px); line-height: 1">Choose materials</strong>
+          <span style="font-size: 16px; line-height: 1.6">Timber, stone, clay and lime, each listed with its carbon cost and its price, side by side, so every choice is yours to make.</span>
+          <span style="margin-top: auto; padding-top: 12px; border-top: 1px dashed rgba(46,58,110,0.45); font-size: 14px; line-height: 1.5; color: #2E3A6E">You receive a material schedule with carbon cost and price for each item.</span>
+        </li>
+        <li data-rv="3" style="position: relative; padding: 40px 0 0; display: flex; flex-direction: column; gap: 12px">
+          <span aria-hidden="true" style="position: absolute; left: 0; top: 0; width: 16px; height: 16px; border-radius: 50%; background: #C8693A; border: 1.5px solid #C8693A"></span>
+          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #C8693A" data-type="7" aria-label="D-04 · Build"><span class="tw">D-04 · Build</span></span>
+          <strong style="font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(30px, 2.6vw, 40px); line-height: 1">Build lightly</strong>
+          <span style="font-size: 16px; line-height: 1.6">We stay on site through construction, protecting the roots and trees we promised to keep while your home goes up.</span>
+          <span style="margin-top: auto; padding-top: 12px; border-top: 1px dashed rgba(46,58,110,0.45); font-size: 14px; line-height: 1.5; color: #2E3A6E">You receive a home, its drawings, and a visit from us every year.</span>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section id="studio" data-rv="0" class="paper" style="position: relative; border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; padding: 40px 40px 28px; display: flex; flex-direction: column; gap: 48px">
+    <div style="display: flex; flex-wrap: wrap; gap: 40px; align-items: flex-start">
+      <div style="flex: 1 1 260px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #3D1A21" data-type="8" aria-label="Sheet E · The studio"><span class="tree-ico" aria-hidden="true"></span><span class="tw">Sheet E · The studio</span></span>
+        <div style="width: 200px; height: 250px; overflow: hidden; border: 1px solid #141212"><img src="/_blob/1a746a1a9115afd9d743d203a2ebe14a" alt="A drawing of a tree set against a golden-ratio spiral" style="width: 100%; height: 100%; object-fit: cover"></div>
+      </div>
+      <p style="flex: 2 1 460px; margin: 0; font-family: 'Instrument Serif', serif; font-size: clamp(30px, 3vw, 44px); line-height: 1.15; color: #3D1A21">A small practice in Elora, Ontario that would rather draw one home well than ten homes quickly. <span style="color: rgba(61,26,33,0.55)">We stay with every house long after the last nail, because a home that leaves a lighter print is one that lasts.</span></p>
+      <div style="flex: 1 1 220px; display: flex; flex-direction: column; align-items: flex-end; gap: 14px">
+        <div style="width: 170px; height: 170px; overflow: hidden; border: 1px solid #141212"><img src="/_blob/6d08acc100522152193922eea24f1514" alt="A green woodblock print of tree rings" style="width: 100%; height: 100%; object-fit: cover"></div>
+        <a href="#people" style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; text-decoration: none; border-bottom: 1px solid rgba(61,26,33,0.3); padding-bottom: 3px" data-ul="">Meet the studio <span aria-hidden="true" data-arr="">→</span></a>
+      </div>
+    </div>
+    <div id="people" style="display: flex; flex-wrap: wrap; gap: 24px; border-top: 1px solid rgba(20,18,18,0.35); padding-top: 32px">
+      <div data-rv="0" style="flex: 1 1 420px; display: flex; flex-wrap: wrap; gap: 24px; align-items: flex-start">
+        <img src="/_blob/383a064fe4d5ad8d542b0cf836f8284a" alt="Portrait of Ines Hartley, founder of Terrane" style="flex: 0 0 200px; width: 200px; height: 250px; object-fit: cover; object-position: 50% 30%; display: block">
+        <div style="flex: 1 1 220px; display: flex; flex-direction: column; gap: 10px">
+          <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E">E-01 · Who we are</span>
+          <strong style="font-weight: 700; font-size: 22px">Ines Hartley</strong>
+          <span style="font-family: 'Instrument Serif', serif; font-style: italic; font-size: 22px; color: #3D1A21">Principal Architect</span>
+          <p style="margin: 0; font-size: 16px; line-height: 1.65">Ines founded Terrane to practise architecture slowly. She leads every project herself, from the first site walk to the yearly visits after you move in, working with a trusted circle of local builders, engineers and landscape designers.</p>
+        </div>
+      </div>
+      <div data-rv="1" style="flex: 1 1 380px; display: flex; flex-direction: column; gap: 16px">
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E">E-02 · In their words</span>
+        <blockquote style="margin: 0; padding: 18px 20px; border-left: 2px solid #C8693A; background: rgba(200,105,58,0.06); font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; line-height: 1.25">“They walked our land for a whole day before drawing anything. The house feels like it grew there.”<footer style="margin-top: 10px; font-family: 'Alte Haas Grotesk', sans-serif; font-style: normal; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; color: #6b6462">Fern House clients</footer></blockquote>
+        <blockquote style="margin: 0; padding: 18px 20px; border-left: 2px solid #C8693A; background: rgba(200,105,58,0.06); font-family: 'Instrument Serif', serif; font-style: italic; font-size: 24px; line-height: 1.25">“We always knew what every choice cost, in dollars and in carbon. No surprises.”<footer style="margin-top: 10px; font-family: 'Alte Haas Grotesk', sans-serif; font-style: normal; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; color: #6b6462">Cedar Hollow clients</footer></blockquote>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 8px 40px; border-top: 1px solid rgba(20,18,18,0.35); padding-top: 18px; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(72px, 10vw, 156px); line-height: 0.95; color: #3D1A21">
+      <span>Depth</span><span style="font-style: italic">over volume.</span>
+    </div>
+  </section>
+
+  <section id="faq" class="paper" style="border: 1.5px solid #141212; border-radius: 14px; padding: 40px; box-sizing: border-box; display: flex; flex-wrap: wrap; gap: 40px">
+    <div data-rv="0" style="flex: 1 1 280px; display: flex; flex-direction: column; gap: 16px">
+      <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #3D1A21" data-type="11" aria-label="Sheet F · Questions"><span class="tree-ico" aria-hidden="true"></span><span class="tw">Sheet F · Questions</span></span>
+      <h2 style="margin: 0; font-family: 'Instrument Serif', serif; font-weight: 400; font-size: clamp(44px, 4.4vw, 68px); line-height: 1">Before you <span style="font-style: italic">reach out</span></h2>
+      <p style="margin: 0; font-size: 16px; line-height: 1.6; max-width: 360px">The questions we hear most. Anything else, ask us directly.</p>
+    </div>
+    <div style="flex: 2 1 560px">
+      <details data-rv="0" style="border-top: 1px solid #141212; ">
+        <summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 4px; min-height: 44px"><span style="font-family: 'Instrument Serif', serif; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15"><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; color: #2E3A6E; margin-right: 14px">F-01</span>Why only one client at a time?</span><span class="faq-tree" aria-hidden="true"></span></summary>
+        <p style="margin: 0 0 24px; padding-left: 4px; max-width: 760px; font-size: 17px; line-height: 1.7">Because a home rooted in its land takes attention. Working on one house at once means Ines is on your site, at your table and on your build, not juggling ten projects. It is slower, and that is the point.</p>
+      </details>
+      <details data-rv="1" style="border-top: 1px solid #141212; ">
+        <summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 4px; min-height: 44px"><span style="font-family: 'Instrument Serif', serif; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15"><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; color: #2E3A6E; margin-right: 14px">F-02</span>How long is the waiting list?</span><span class="faq-tree" aria-hidden="true"></span></summary>
+        <p style="margin: 0 0 24px; padding-left: 4px; max-width: 760px; font-size: 17px; line-height: 1.7">It changes with each project. Our next opening is [Season, year]. Join the list and we will tell you honestly when we can begin, and walk your land as soon as your turn comes.</p>
+      </details>
+      <details data-rv="2" style="border-top: 1px solid #141212; ">
+        <summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 4px; min-height: 44px"><span style="font-family: 'Instrument Serif', serif; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15"><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; color: #2E3A6E; margin-right: 14px">F-03</span>Where do you work?</span><span class="faq-tree" aria-hidden="true"></span></summary>
+        <p style="margin: 0 0 24px; padding-left: 4px; max-width: 760px; font-size: 17px; line-height: 1.7">Mostly within a few hours of Elora: Wellington County, the Grand River valley, the Bruce Peninsula and Georgian Bay. For the right land, we will travel further.</p>
+      </details>
+      <details data-rv="3" style="border-top: 1px solid #141212; ">
+        <summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 4px; min-height: 44px"><span style="font-family: 'Instrument Serif', serif; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15"><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; color: #2E3A6E; margin-right: 14px">F-04</span>What does a low-carbon home cost?</span><span class="faq-tree" aria-hidden="true"></span></summary>
+        <p style="margin: 0 0 24px; padding-left: 4px; max-width: 760px; font-size: 17px; line-height: 1.7">Usually in the same range as any carefully built custom home. Some natural materials cost more up front and others cost less, and good design lowers energy bills for decades. You see the cost and the carbon of every choice side by side before you decide.</p>
+      </details>
+      <details data-rv="3" style="border-top: 1px solid #141212; ">
+        <summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 4px; min-height: 44px"><span style="font-family: 'Instrument Serif', serif; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15"><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; color: #2E3A6E; margin-right: 14px">F-05</span>Can you work with an existing house?</span><span class="faq-tree" aria-hidden="true"></span></summary>
+        <p style="margin: 0 0 24px; padding-left: 4px; max-width: 760px; font-size: 17px; line-height: 1.7">Yes. Additions and renovations are one of our four services, and often the lowest-carbon option of all, because the greenest building is usually the one already standing.</p>
+      </details>
+      <details data-rv="3" style="border-top: 1px solid #141212; border-bottom: 1px solid #141212;">
+        <summary style="list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 24px; padding: 22px 4px; min-height: 44px"><span style="font-family: 'Instrument Serif', serif; font-size: clamp(24px, 2.2vw, 32px); line-height: 1.15"><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 12px; color: #2E3A6E; margin-right: 14px">F-06</span>What happens after I enquire?</span><span class="faq-tree" aria-hidden="true"></span></summary>
+        <p style="margin: 0 0 24px; padding-left: 4px; max-width: 760px; font-size: 17px; line-height: 1.7">We reply personally within a week, then arrange a call. If it feels right on both sides, the next step is a paid site walk, the first stage of every Terrane project.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="enquire" style="display: flex; flex-wrap: wrap; gap: 20px">
+    <div data-rv="0" class="m-encard" style="flex: 1 1 420px; background: #3D1A21; color: #ECE7DE; border: 1.5px solid #141212; border-radius: 14px; padding: 40px; box-sizing: border-box; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; min-height: 480px">
+      <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #C8693A" data-type="9" aria-label="Sheet G · Next opening · [Season, year]"><span class="tree-ico" aria-hidden="true"></span><span class="tw">Sheet G · Next opening · [Season, year]</span></span>
+      <h2 style="margin: 0; font-weight: 400; font-size: clamp(48px, 5vw, 80px); line-height: 0.9; letter-spacing: -0.03em; text-transform: uppercase">Build your<br>dream home</h2>
+      <p style="margin: 0; max-width: 400px; font-size: 16px; line-height: 1.6; color: rgba(236,231,222,0.85)">We take one client at a time, so we keep a short waiting list. Tell us about your land and we'll reply personally.</p>
+    </div>
+    <form data-rv="1" class="paper m-form" style="flex: 1.3 1 520px; border: 1.5px solid #141212; border-radius: 14px; overflow: hidden; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase">
+      <label style="padding: 20px 24px; border-right: 1px solid #141212; border-bottom: 1px solid #141212; display: flex; flex-direction: column; gap: 8px">Your name<input type="text" style="border: 0; border-bottom: 1px solid rgba(20,18,18,0.4); background: transparent; font: 16px 'Alte Haas Grotesk', sans-serif; padding: 6px 0; min-height: 32px"></label>
+      <label id="emailField" style="padding: 20px 24px; border-bottom: 1px solid #141212; display: flex; flex-direction: column; gap: 8px">Email<input type="email" style="border: 0; border-bottom: 1px solid rgba(20,18,18,0.4); background: transparent; font: 16px 'Alte Haas Grotesk', sans-serif; padding: 6px 0; min-height: 32px"></label>
+      <label style="padding: 20px 24px; border-right: 1px solid #141212; border-bottom: 1px solid #141212; display: flex; flex-direction: column; gap: 8px">Where is your land?<input type="text" style="border: 0; border-bottom: 1px solid rgba(20,18,18,0.4); background: transparent; font: 16px 'Alte Haas Grotesk', sans-serif; padding: 6px 0; min-height: 32px"></label>
+      <label style="padding: 20px 24px; border-bottom: 1px solid #141212; display: flex; flex-direction: column; gap: 8px">Hoping to start<input type="text" style="border: 0; border-bottom: 1px solid rgba(20,18,18,0.4); background: transparent; font: 16px 'Alte Haas Grotesk', sans-serif; padding: 6px 0; min-height: 32px"></label>
+      <label style="grid-column: span 2; padding: 20px 24px; border-bottom: 1px solid #141212; display: flex; flex-direction: column; gap: 8px">What do you hope to build?<textarea rows="4" style="border: 0; border-bottom: 1px solid rgba(20,18,18,0.4); background: transparent; font: 16px 'Alte Haas Grotesk', sans-serif; padding: 6px 0; resize: none"></textarea></label>
+      <button type="button" data-press="" onClick="{{onSend}}" style="grid-column: span 2; border: 0; background: #141212; color: #ECE7DE; padding: 22px 24px; font: 14px 'Alte Haas Grotesk', sans-serif; letter-spacing: 0.16em; text-transform: uppercase; text-align: left; cursor: pointer; min-height: 56px">Send to the studio <span aria-hidden="true" data-arr="">→</span></button>
+    </form>
+  </section>
+
+  <footer class="paper" style="border: 1.5px solid #141212; border-radius: 14px; overflow: hidden">
+    <div class="m-cols" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr))">
+      <div style="padding: 28px; border-right: 1px solid #141212; display: flex; flex-direction: column; gap: 12px">
+        <span style="display: flex; align-items: center; gap: 10px; font-family: 'Instrument Serif', serif; font-style: italic; font-size: 32px"><span style="width: 36px; height: 36px; display: block"><dc-import name="Print" ink="#3D1A21" view="both" detail="simple" uid="h-foot" hint-size="36px,36px"></dc-import></span>Terrane</span>
+        <span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase">Leave a lighter print</span>
+      </div>
+      <div style="padding: 28px; border-right: 1px solid #141212; display: flex; flex-direction: column; gap: 8px; font-size: 15px; line-height: 1.5"><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E">Studio</span>Elora, Ontario<br>Working across Wellington County and the Grand River valley</div>
+      <div style="padding: 28px; border-right: 1px solid #141212; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E">Contact</span><a href="#enquire" data-ul="" style="color: #141212; align-self: flex-start">hello@terrane.studio</a><a href="#top" data-ul="" style="color: #141212; align-self: flex-start">Instagram · @terrane.studio</a></div>
+      <div style="padding: 28px; display: flex; flex-direction: column; gap: 8px; font-size: 15px"><span style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #2E3A6E">Waiting list</span><span style="display: flex; align-items: center; gap: 8px"><span aria-hidden="true" style="width: 8px; height: 8px; border-radius: 50%; background: #C8693A"></span>Next opening · [Season, year]</span><a href="#hero" data-ul="" style="color: #141212; align-self: flex-start; margin-top: auto">Back to top <span aria-hidden="true" data-arr="" style="transform: rotate(-90deg)">→</span></a></div>
+    </div>
+    <div style="border-top: 1px solid #141212; padding: 12px 28px; display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; font-size: 11px; color: #6b6462"><span>© Terrane · Concept project</span><span>Sheet 00 — G · Drawn in Elora</span></div>
+  </footer>
+</div>
+</div>
+<div id="toast" role="status" aria-live="polite">Received. We&#39;ll write back to you personally.</div>
+<div id="tcur" aria-hidden="true"><span class="tcur-ring"><img class="tcur-mark" src="/_blob/07805a756d5c8e35170896180f99f30b" alt=""></span><span class="tcur-label"><span class="tcur-tree"></span><span id="tcurLabel">View</span></span></div>
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"$preview":{"width":1440,"height":7300}}'>
+class Component extends DCLogic {
+  componentDidMount() {
+    this.init();
+  }
+  init() {
+    if (this._inited || !this._root) return;
+    this._inited = true;
+    var root = this._root;
+    var q = function (sel) { return root.querySelector(sel); };
+    var self = this;
+    var hasIO = typeof IntersectionObserver !== 'undefined';
+    var steps = [];
+    for (var i = 0; i <= 200; i++) steps.push(i / 200);
+    this._obs = [];
+
+    // 1 · The print presses outward while its own section is on screen,
+    //     and reverses when you scroll back up. The sticky bar follows the hero.
+    var grow = q('#grow');
+    var hero = q('#hero');
+    if (grow && hasIO) {
+      var io1 = new IntersectionObserver(function (entries) {
+        var en = entries[entries.length - 1];
+        var leavingTop = en.intersectionRatio > 0 && en.intersectionRect.top > en.boundingClientRect.top + 1;
+        var p = leavingTop ? 1 : Math.min(1, Math.max(0, (en.intersectionRatio - 0.55) / 0.43));
+        if (Math.abs(p - (self.state.p == null ? -1 : self.state.p)) > 0.002) self.setState({ p: p });
+      }, { threshold: steps });
+      io1.observe(grow); this._obs.push(io1);
+    }
+    if (hero && hasIO) {
+      var ioH = new IntersectionObserver(function (entries) {
+        var bar = q('#stickbar');
+        if (bar) bar.classList.toggle('show', entries[entries.length - 1].intersectionRatio < 0.12);
+      }, { threshold: [0, 0.06, 0.12, 0.2, 0.5, 1] });
+      ioH.observe(hero); this._obs.push(ioH);
+    }
+
+    // 2 · Sheet labels type themselves in the first time their section comes into view.
+    var groups = [['hero', [0]], ['grow', [1]], ['approach', [2]], ['homes', [3]], ['method', [4, 5, 6, 7]], ['studio', [8]], ['enquire', [9]], ['services', [10]], ['faq', [11]]];
+    this._timers = [];
+    var typeOut = function (el, delay) {
+      var full = el.getAttribute('data-full');
+      el.textContent = '';
+      el.classList.add('typing');
+      var n = 0;
+      var t0 = setTimeout(function step() {
+        n += 1;
+        el.textContent = full.slice(0, n);
+        if (n < full.length) self._timers.push(setTimeout(step, 22));
+        else self._timers.push(setTimeout(function () { el.classList.remove('typing'); }, 500));
+      }, delay);
+      self._timers.push(t0);
+    };
+    groups.forEach(function (g) {
+      var sec = q('#' + g[0]);
+      var els = g[1].map(function (k) { var o = q('[data-type="' + k + '"] .tw'); if (o) o.setAttribute('data-full', o.textContent); return o; }).filter(Boolean);
+      if (!sec || !els.length || !hasIO) return;
+      var done = false;
+      var io = new IntersectionObserver(function (entries) {
+        var e = entries[entries.length - 1];
+        if (done) return;
+        if (e.isIntersecting && e.intersectionRatio > 0.12) {
+          done = true;
+          els.forEach(function (el, i) { typeOut(el, 120 + i * 260); });
+        } else if (!e.isIntersecting) {
+          els.forEach(function (el) { el.textContent = ''; });
+        }
+      }, { threshold: [0, 0.12, 0.3] });
+      io.observe(sec); self._obs.push(io);
+    });
+
+    // Section index: highlight the sticky-bar link for the section on screen.
+    if (hasIO) {
+      var ids = ['approach', 'services', 'homes', 'method', 'studio', 'faq'];
+      var vis = {};
+      var ioN = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) { vis[en.target.id] = en.intersectionRatio; });
+        var best = null, bestV = 0.05;
+        ids.forEach(function (id) { if ((vis[id] || 0) > bestV) { bestV = vis[id]; best = id; } });
+        if (best !== self.state.active) self.setState({ active: best });
+      }, { threshold: [0, 0.05, 0.15, 0.3, 0.5, 0.75, 1] });
+      ids.forEach(function (id) { var el = q('#' + id); if (el) ioN.observe(el); });
+      this._obs.push(ioN);
+    }
+
+    // Scroll reveal, stagger and image wipe: elements fade up (once) as they enter view.
+    if (hasIO) {
+      root.classList.add('js-anim');
+      var ioR = new IntersectionObserver(function (entries) {
+        entries.forEach(function (en) {
+          if (en.isIntersecting) { en.target.classList.add('in'); ioR.unobserve(en.target); }
+        });
+      }, { threshold: 0.15 });
+      Array.prototype.forEach.call(root.querySelectorAll('[data-rv], [data-wipe]'), function (el) { ioR.observe(el); });
+      this._obs.push(ioR);
+    }
+  }
+  componentWillUnmount() {
+    (this._obs || []).forEach(function (o) { o.disconnect(); });
+    (this._timers || []).forEach(function (t) { clearTimeout(t); });
+  }
+  renderVals() {
+    var self = this;
+    if (!this._rootRef) {
+      this._rootRef = function (el) {
+        self._root = el;
+        if (el) setTimeout(function () { self.init(); }, 0);
+      };
+    }
+    var p = this.state.p == null ? 1 : this.state.p;
+    var e = 1 - Math.pow(1 - p, 2);
+    var PJ = {
+      ledge: { sheet: 'Sheet C-01 · Ledge', title: 'Ledge', isHome: true, img: '/_blob/7b93e218be5f8b9d1785ef4aabc5db93', alt: 'A glass and timber house cantilevered over a forested cliff', line: 'A house that steps back from the cliff.',
+        story: 'The clients asked for a view of the bay. The land asked us not to touch the old-growth pines on the slope. So the house cantilevers from a single granite outcrop, and every tree on the hillside is still standing.',
+        facts: [{ k: 'Location', v: 'Bruce Peninsula, Ontario' }, { k: 'Type', v: 'New home' }, { k: 'Materials', v: 'Charred cedar, recycled steel, triple glazing' }, { k: 'Trees removed', v: 'None' }] },
+      canyon: { sheet: 'Sheet C-02 · Canyon Room', title: 'Canyon Room', isHome: true, img: '/_blob/924e3e3fc1b85913de1c8eb5a6752f38', alt: 'A calm room opening onto a canyon and a tree', line: 'One room, opened to the rock.',
+        story: 'A single living space built around the tree that was already there. The opening frames the canyon wall like a painting, and the thick earth walls keep the room cool without air conditioning.',
+        facts: [{ k: 'Location', v: 'Private residence' }, { k: 'Type', v: 'Addition' }, { k: 'Materials', v: 'Rammed earth, reclaimed timber, lime render' }, { k: 'Status', v: 'Complete' }] },
+      fern: { sheet: 'Sheet C-03 · Fern House', title: 'Fern House', isHome: true, img: '/_blob/57f65f97bc21df72b7fe549e2a098d41', alt: 'A stone bathroom open to a fern garden', line: 'Where the garden comes indoors.',
+        story: 'A low stone house on the Grand River, planned so every room opens to a different part of the garden. Rainwater from the roof feeds the ferns outside the bathing room.',
+        facts: [{ k: 'Location', v: 'Grand River, Ontario' }, { k: 'Type', v: 'New home' }, { k: 'Materials', v: 'Local limestone, lime plaster, oak' }, { k: 'Status', v: 'Complete' }] },
+      cedar: { sheet: 'Sheet C-04 · Cedar Hollow', title: 'Cedar Hollow', isHome: true, img: '/_blob/0d61f9baf93654ab0ff533fa22890582', alt: 'A warm timber living room looking onto a forest', line: 'A family home in the trees.',
+        story: 'A timber-frame home for a family of five, set in a clearing that was already there. Deep eaves shade the glass in summer and let low winter sun warm the clay floors.',
+        facts: [{ k: 'Location', v: 'Elora, Ontario' }, { k: 'Type', v: 'Family home' }, { k: 'Materials', v: 'Timber frame, clay plaster, wood fibre insulation' }, { k: 'Status', v: 'Complete' }] },
+      note: { sheet: 'Field notes · Journal', title: 'Why we count every tree', isNote: true, img: '/_blob/caccd32300850661d697dd9511c56ef0', alt: 'Pine trees in morning fog', line: 'Before we draw a line, we take an inventory of what is already alive.',
+        story: 'Every site walk starts with a count: each tree, its species, its height and its health. A mature tree shades a house, holds the soil and stores decades of carbon that no new planting can replace quickly. Knowing exactly what is there lets us place the house where it costs the land the least, and it is why most Terrane homes are built around trees, not in place of them.',
+        facts: [{ k: 'Read time', v: '3 minutes' }, { k: 'Filed under', v: 'Site walks, carbon' }] }
+    };
+    var open = this.state.open || null;
+    var slot = open ? (this.state.slot != null ? this.state.slot : 0) : -1;
+    var cmp = this.state.cmp == null ? 50 : this.state.cmp;
+    var opener = function (key, sl) {
+      return function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        self.setState({ open: key, slot: sl, cmp: 50 });
+      };
+    };
+    var act = this.state.active;
+    var navCls = function (id) { return act === id ? 'on' : ''; };
+    return {
+      pj: open ? PJ[open] : PJ.ledge,
+      showP0: slot === 0, showP1: slot === 1, showP2: slot === 2,
+      openLedgeTop: opener('ledge', 0), openCanyonTop: opener('canyon', 0), openFernTop: opener('fern', 0), openCedarTop: opener('cedar', 0),
+      openLedge: opener('ledge', 1), openCanyon: opener('canyon', 1),
+      openFern: opener('fern', 2), openCedar: opener('cedar', 2), openNote: opener('note', 2),
+      closePanel: function () { self.setState({ open: null }); },
+      cmp: cmp, cmpPct: cmp + '%', cmpClip: 'inset(0 ' + (100 - cmp) + '% 0 0)',
+      onCmp: function (ev) { self.setState({ cmp: Number(ev.target.value) }); },
+      nav_approach: navCls('approach'), nav_services: navCls('services'), nav_homes: navCls('homes'), nav_method: navCls('method'), nav_studio: navCls('studio'), nav_faq: navCls('faq'),
+      rootRef: this._rootRef,
+      press: Math.max(0.02, e),
+      // Custom cursor: moved directly so the page doesn't re-render on every mouse move.
+      onMove: function (ev) {
+        var root = self._root;
+        var c = root && root.querySelector('#tcur');
+        if (!c) return;
+        c.style.transform = 'translate(' + ev.clientX + 'px,' + ev.clientY + 'px)';
+        c.classList.add('on');
+        var t = ev.target && ev.target.closest ? ev.target.closest('[data-cursor]') : null;
+        c.classList.toggle('big', !!t);
+        if (t) root.querySelector('#tcurLabel').textContent = t.getAttribute('data-cursor');
+        var dark = ev.target && ev.target.closest ? ev.target.closest('#hero, #approach, [style*="background: #3D1A21"], [style*="background: #222517"]') : null;
+        c.classList.toggle('dark', !!dark && !t);
+      },
+      onSend: function () {
+        var root = self._root;
+        if (!root) return;
+        var field = root.querySelector('#emailField');
+        var input = field && field.querySelector('input');
+        var ok = input && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(input.value.trim());
+        if (!ok) {
+          field.classList.remove('shake'); void field.offsetWidth;
+          field.classList.add('shake', 'bad');
+          if (input) input.focus();
+          return;
+        }
+        field.classList.remove('bad');
+        var t = root.querySelector('#toast');
+        if (t) { t.classList.add('show'); setTimeout(function () { t.classList.remove('show'); }, 3600); }
+        Array.prototype.forEach.call(root.querySelectorAll('form input, form textarea'), function (el) { el.value = ''; });
+      },
+      onLeave: function () {
+        var c = self._root && self._root.querySelector('#tcur');
+        if (c) c.classList.remove('on');
+      }
+    };
+  }
+}
+</script>
+</body>
+</html>
